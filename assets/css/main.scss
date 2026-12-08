@@ -621,7 +621,9 @@ pre code {
   }
 
   .sidebar-tagline {
-    display: none;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    margin-top: 0.1rem;
   }
 
   .sidebar-title {
@@ -670,9 +672,15 @@ pre code {
     gap: 0.5rem;
   }
 
+  /* Title on one line, date and read time always stacked underneath. */
   .recent-writing-list li {
-    flex-wrap: wrap;
-    gap: 0.25rem 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+  }
+
+  .recent-writing-meta {
+    white-space: normal;
   }
 
   .recent-writing {
