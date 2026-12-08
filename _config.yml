@@ -4,6 +4,9 @@ description: >-
   Systems, engineering, and data
 baseurl: ""
 url: "https://www.zoubinirani.com"
+# Pin the build timezone so local builds and GitHub Pages (UTC by default)
+# generate the same post permalinks.
+timezone: America/Toronto
 twitter_username:
 github_username: zoubinirani
 linkedin: https://www.linkedin.com/in/zoubinirani/
