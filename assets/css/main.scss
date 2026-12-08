@@ -76,8 +76,8 @@ a:hover {
 }
 
 .sidebar-tagline {
-  font-size: 1.15rem;
-  color: #999;
+  font-size: 1.1rem;
+  color: #bbb;
   line-height: 1.5;
 }
 
@@ -144,6 +144,29 @@ a:hover {
   color: #666;
 }
 
+.site-footer p {
+  margin-bottom: 0.4rem;
+}
+
+.site-footer .footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.footer-contact a {
+  color: #666;
+  text-decoration: none;
+}
+
+.footer-contact a:hover {
+  color: #1a73e8;
+  text-decoration: underline;
+}
+
 .site-footer a {
   color: #666;
 }
@@ -196,17 +219,7 @@ hr {
   margin: 2rem 0;
 }
 
-/* ========== About Page ========== */
-.about-photo {
-  margin-bottom: 1.5rem;
-}
 
-.about-photo img {
-  border-radius: 4px;
-  object-fit: cover;
-}
-
-/* ========== Post Header ========== */
 .post-header,
 .page-header {
   margin-bottom: 2rem;
@@ -266,6 +279,115 @@ hr {
   display: inline-block;
   font-weight: 500;
   font-size: 0.95rem;
+}
+
+/* ========== Homepage Hero ========== */
+.home-hero {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  column-gap: 2rem;
+  row-gap: 1.5rem;
+  align-items: start;
+}
+.home-title {
+  margin-bottom: 0.75rem;
+}
+.home-photo {
+  display: block;
+  width: 240px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+.home-bio-text {
+  grid-column: 2;
+  max-width: 64ch;
+}
+.home-lead {
+  font-size: 1.05rem;
+  color: #444;
+}
+.home-bio-text p:last-child {
+  margin-bottom: 0;
+}
+
+/* ========== Recent Writing (Homepage) ========== */
+.recent-writing {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e8e8e8;
+}
+.recent-writing-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #666;
+  margin-bottom: 1.1rem;
+}
+.recent-writing-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.recent-writing-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  margin-bottom: 0.9rem;
+}
+.recent-writing-link {
+  flex: 1 1 auto;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #111;
+  text-decoration: none;
+}
+.recent-writing-link:hover {
+  color: #1a73e8;
+  text-decoration: none;
+}
+.recent-writing-meta {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  color: #666;
+}
+.recent-writing-more {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* ========== Homepage Hero breakpoints ========== */
+/* Content width is viewport - 260px sidebar - 8rem padding, so the photo
+   column shrinks with the photo, and the hero stacks before the text
+   column can get narrower than ~380px. */
+@media (max-width: 1180px) {
+  .home-hero {
+    grid-template-columns: 200px minmax(0, 1fr);
+    column-gap: 1.5rem;
+  }
+
+  .home-photo {
+    width: 200px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .home-hero {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.25rem;
+  }
+
+  .home-photo {
+    width: 180px;
+  }
+
+  .home-bio-text {
+    grid-column: 1 / -1;
+  }
 }
 
 /* ========== Post Navigation ========== */
@@ -543,6 +665,21 @@ pre code {
   .post-nav {
     flex-direction: column;
     gap: 0.5rem;
+  }
+
+  .recent-writing-list li {
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+  }
+
+  .recent-writing {
+    margin-top: 2.5rem;
+  }
+
+  /* PDF iframes render blank on iOS and Android, so mobile gets the
+     download button instead of the embed. */
+  .resume-embed {
+    display: none;
   }
 }
 

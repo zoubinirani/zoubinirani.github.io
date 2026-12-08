@@ -6,6 +6,7 @@ baseurl: ""
 url: "https://www.zoubinirani.com"
 twitter_username:
 github_username: zoubinirani
+linkedin: https://www.linkedin.com/in/zoubinirani/
 
 # Build settings
 plugins:

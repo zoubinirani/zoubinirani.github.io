@@ -2,7 +2,7 @@
 layout: post
 title: "Cloud data platforms are expensive"
 date: 2026-12-08 15:30:00 -0500
-tags: [data-engineering, data-platform, finops, cloud, cost-optimization]
+tags: [data-engineering, data-platform, finops]
 ---
 
 Most modern cloud data platforms don't charge per user. They charge by compute. With AI and ML pushing data to the center of everything, more teams are building pipelines, training models, and querying larger datasets. That pricing model makes it easy to get started, and just as easy for your bill to spike overnight from a few misconfigured jobs.

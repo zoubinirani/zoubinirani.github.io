@@ -2,7 +2,7 @@
 layout: post
 title: "Data software engineering hiring is difficult"
 date: 2026-07-26 23:30:00 -0400
-tags: [data-engineering, hiring, data-platform, data, interviewing]
+tags: [data-engineering, data-platform, hiring]
 ---
 
 It is *hard* to find and hire good candidates in the data software engineering space.

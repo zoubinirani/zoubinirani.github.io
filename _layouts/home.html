@@ -2,44 +2,36 @@
 layout: default
 ---
 
+<div class="home-hero">
+  <img class="home-photo" src="{{ '/assets/photo.jpeg' | relative_url }}" alt="Zoubin Irani" width="240" height="186">
+
+  <div class="home-bio-text">
+    <h1 class="home-title">Hi, I’m Zoubin.</h1>
+
+    <p class="home-lead">I’m a Staff Software Engineer in Toronto specializing in data platforms and distributed systems.</p>
+
+    <p>Over my career, I’ve worked with just about every type of data. Because my background spans software engineering, analytics, and management consulting, I’ve handled everything from multi-TB streaming pipelines to Excel spreadsheets.</p>
+
+    <p>My focus shifts depending on what’s needed to ship. That usually means a mix of guiding teams, mentoring engineers, and diving into the technical details.</p>
+  </div>
+</div>
+
 {% if site.posts.size > 0 %}
-  {% assign featured_post = site.posts.first %}
-
-  <article class="post post-featured">
-    <header class="post-header">
-      <h1 class="post-title">
-        <a href="{{ featured_post.url | relative_url }}">{{ featured_post.title }}</a>
-      </h1>
-      <div class="post-meta">
-        <time datetime="{{ featured_post.date | date_to_xmlschema }}">
-          {{ featured_post.date | date: "%B %-d, %Y" }}
-        </time>
-        {% include reading-time.html source=featured_post.content %}
-      </div>
-      {% if featured_post.tags %}
-      <div class="post-tags">
-        {% for tag in featured_post.tags %}
-          {% assign tag_slug = tag | downcase | slugify %}
-          <a href="{{ '/tags/#' | append: tag_slug | relative_url }}" class="tag-badge">{{ tag | downcase }}</a>
-        {% endfor %}
-      </div>
-      {% endif %}
-    </header>
-
-    <div class="post-excerpt">
-      {{ featured_post.excerpt }}
-    </div>
-    <a href="{{ featured_post.url | relative_url }}" class="read-more">Continue reading →</a>
-  </article>
-
-  <nav class="post-nav">
-    {% if featured_post.previous.url %}
-      <a class="post-nav-prev" href="{{ featured_post.previous.url | relative_url }}">&larr; {{ featured_post.previous.title }}</a>
-    {% endif %}
-    {% if featured_post.next.url %}
-      <a class="post-nav-next" href="{{ featured_post.next.url | relative_url }}">{{ featured_post.next.title }} &rarr;</a>
-    {% endif %}
-  </nav>
+<section class="recent-writing">
+  <h2 class="recent-writing-title">Recent writing</h2>
+  <ul class="recent-writing-list">
+    {% for post in site.posts limit:4 %}
+    <li>
+      <a class="recent-writing-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      <span class="recent-writing-meta">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+        {% include reading-time.html source=post.content %}
+      </span>
+    </li>
+    {% endfor %}
+  </ul>
+  <a class="recent-writing-more" href="{{ '/writing/' | relative_url }}">All writing &rarr;</a>
+</section>
 {% else %}
   <div class="empty-state">
     <p>No posts yet. Check back soon!</p>

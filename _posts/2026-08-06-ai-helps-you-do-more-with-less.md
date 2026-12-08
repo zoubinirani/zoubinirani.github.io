@@ -2,7 +2,7 @@
 layout: post
 title: "AI helps you do more with less, but not more with more"
 date: 2026-08-06 22:30:00 -0400
-tags: [ai, llm, work, productivity, management]
+tags: [ai, management]
 ---
 AI has allowed many engineers, myself included, to execute faster and deliver more within our current domains than ever before. While this brings immense value to the profession, there is a hidden cost. When we use AI to branch into projects or tasks we don't fully understand, it is easy to lose our situational awareness.
 

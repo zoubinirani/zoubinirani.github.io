@@ -2,7 +2,7 @@
 layout: post
 title: "Death by process"
 date: 2026-08-16 20:00:00 -0400
-tags: [death, bureaucracy, speed, management, operations, process, coordination]
+tags: [management]
 ---
 An incident occurs on your team. During the post-mortem, the root cause is corrected, and one of the key takeaways is to add an additional process to prevent it from happening again. The team implements this. A few months later, management notices that work has slowed down, yet the rate of incidents has stayed about the same. What is going on?
 
