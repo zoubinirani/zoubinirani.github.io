@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "AI helps you do more with less, but not more with more"
-date: 2026-08-06 22:30:00 -0400
+date: 2026-08-07 02:30:00 UTC
 description: "AI accelerates engineers inside their core domain, but using it to expand into unfamiliar territory quietly erodes situational awareness."
 redirect_from: /writing/2026/08/07/ai-helps-you-do-more-with-less/
 tags: [ai, engineering-leadership]

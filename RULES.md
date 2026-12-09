@@ -48,6 +48,27 @@ when port 35729 still has TIME_WAIT sockets from a previous run. Fall back to
   which silently shifted three post permalinks by a day (23:30 -0400 rolls over
   to the next day in UTC). Local builds and Pages now agree.
   **Consequence:** posts dated in the evening use their Toronto date in the URL.
+- **Post `date:` front matter is written as an explicit UTC instant**, for
+  example `date: 2026-07-26 22:00:00 UTC` for a post that reads 18:00 ET. The
+  site timezone converts it for display, `<time datetime>`, the sitemap and the
+  feed, so DST is applied per date by tzdata rather than by a hand-written
+  offset.
+  - **Never write a date with no offset** (`2026-07-26 18:00:00`). Jekyll
+    resolves naive dates against the *build machine's* clock, not
+    `site.timezone`. Verified: it shifted every post 4 hours earlier locally.
+    That is the same class of bug as the original UTC/EDT permalink drift.
+  - **Never write `-04:00` / `-05:00` by hand.** A fixed offset is only correct
+    for one half of the year, and the two that existed drifted from the UTC
+    convention once. (They were correct for their dates, but nothing enforced
+    that.)
+  - **RFC 9557's bracketed zone is not supported**: Ruby's date parsing ignores
+    or rejects `2026-07-26T18:00:00-04:00[America/Toronto]`. Don't use it.
+  - Converting ET to UTC: subtract 4 hours in summer (EDT), 5 in winter (EST).
+    A late-evening ET post can therefore carry the *next* day's UTC date while
+    still publishing under the Toronto date; that is expected.
+- If a time ever appears in prose, write **ET** (Eastern Time), never EST or
+  EDT. Right now the site prints dates only, with no clock times, so this does
+  not arise.
 - `baseurl: ""` — the site is served from the domain root.
 
 ## 4. Redirects
