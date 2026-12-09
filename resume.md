@@ -4,6 +4,8 @@ title: Resume
 permalink: /resume/
 ---
 
+The full resume is below, and there's a download link if the embedded PDF doesn't render on your device.
+
 <div class="resume-download">
   <a href="{{ '/assets/ZoubinIrani_Resume.pdf' | relative_url }}" class="btn" download>&#10515; Download PDF</a>
 </div>

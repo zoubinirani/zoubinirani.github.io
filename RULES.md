@@ -20,11 +20,19 @@ Last updated: 2026-12-09.
 - JavaScript is small, inline, dependency-free, and lives in includes
   (`_includes/toc-script.html` plus the mobile nav toggle in
   `_layouts/default.html`). No npm.
+- Layouts: `default` (sidebar + content + footer), `post` (article + TOC rail),
+  `home` (hero bio + recent writing), `page` (plain page, emits no title of its
+  own).
+- Includes: `head.html`, `sidebar.html`, `toc.html`, `toc-script.html`,
+  `tag-post-list.html`, `reading-time.html`.
+- One helper script: `scripts/build-llms.py` (see the llms.txt section).
 
 ## 2. Build and preview
 
 - `make serve` → `bundle exec ruby -S jekyll serve --livereload`
-- `make build` → `bundle exec ruby -S jekyll build`
+- `make build` → Jekyll build **then `make llms`**, which regenerates `llms.txt`
+  from `_site`. A build without that step leaves `llms.txt` stale.
+- `make llms` → `python3 scripts/build-llms.py` on its own
 - `make clean` → removes `_site` (run before a verification build)
 
 **Why `ruby -S`:** the gem binstubs in `~/gems/bin` once carried a stale
@@ -76,6 +84,34 @@ when port 35729 still has TIME_WAIT sockets from a previous run. Fall back to
   not arise.
 - `baseurl: ""` — the site is served from the domain root.
 
+## 3b. llms.txt
+
+- `/llms.txt` is a plain-Markdown summary for LLM agents: a one-paragraph bio,
+  every post with its description, key pages, the five tag pages, feed and
+  contact links.
+- **It is generated, never hand-edited.** `scripts/build-llms.py` reads `_site`
+  and pulls titles, canonical URLs and `description:` values from the built HTML,
+  so it cannot drift from what is published. `make build` runs it automatically;
+  `make llms` runs it alone.
+- **It must be committed.** GitHub Pages builds with Jekyll only, so nothing
+  regenerates it server-side. Editing or adding a post and pushing without a
+  build-and-commit leaves `llms.txt` describing the old site.
+- If `_site` is missing the script exits with an error rather than writing an
+  empty file, and it refuses to write zero posts.
+- It is intentionally **not** in `sitemap.xml`: jekyll-sitemap only adds HTML and
+  PDF. That is correct for a machine-readable file.
+- Tag labels come from each tag page's own `<title>` (`tags/ai.html` says
+  `title: "AI"`), so there is no separate mapping to maintain in the script.
+  Display names live in exactly two places: the tag page front matter and the
+  `case` switch in `tags.md` that fixes initialisms on the hub.
+- **URLs are normalised to the production origin.** A `jekyll serve` build
+  rewrites every canonical to `http://localhost:PORT/...`, so the script strips
+  scheme and host and re-prefixes `https://www.zoubinirani.com`. Verified by
+  running it against a serve-built `_site`: 0 localhost URLs, 16 production.
+- It writes **both** the repo copy and `_site/llms.txt`, because Jekyll copies
+  the repo file into the build before the script runs and local previews would
+  otherwise serve the previous version.
+
 ## 4. Redirects
 
 Use **`jekyll-redirect-from`**, not hand-written redirect pages. Add front matter
@@ -104,12 +140,19 @@ redirects; a true 301 would need a Cloudflare rule. This is fine, not ideal.
 
 ## 5. SEO metadata
 
-- **`_includes/head.html` must not contain a `<meta name="description">` or a
-  `<title>`.** `jekyll-seo-tag` (invoked as `{% seo %}`) owns both, plus `og:`,
-  `twitter:`, robots and JSON-LD. Hand-written copies duplicated them, and
-  because they appeared first in source order they were the ones crawlers and
-  browsers used. That is how the homepage shipped the short `Zoubin Irani`
-  instead of `Zoubin Irani | Systems, engineering, data`.
+- **Descriptions are owned by jekyll-seo-tag; the `<title>` is owned by us.**
+  - `_includes/head.html` must contain **no** `<meta name="description">`: the
+    plugin emits that plus `og:`, `twitter:`, robots and JSON-LD. A hand-written
+    copy duplicated it, and being first in source order, it was the one crawlers
+    read.
+  - The `<title>` *is* written by hand, in **`Name | Content`** order:
+    `<title>{{ site.title }} | {{ page.title | default: site.description }}</title>`.
+    jekyll-seo-tag hardcodes the opposite (`Page | Site`, via `TITLE_SEPARATOR`
+    in the gem) with no option to flip it, so the plugin's title is suppressed
+    with **`{% seo title=false %}`** — the tag argument sets `@text`, which makes
+    `Drop#title?` false. Everything else the plugin emits is unaffected.
+  - Do **not** remove the `title=false` argument or you get two `<title>` tags
+    again, with the plugin's order winning.
 - Configure the tag through `_config.yml`, not extra markup:
   - `author:` becomes the JSON-LD `Person` author. **Article structured data is
     much weaker without it**; it was missing until late.
@@ -121,8 +164,14 @@ redirects; a true 301 would need a Cloudflare rule. This is fine, not ideal.
 - **When grepping the built HTML for a tag, strip HTML comments first.** Searching
   for `<title>` or `<meta name="description">` matches the wording inside the
   explanatory comments in `head.html` and invents duplicates that are not there.
-- **Never put Liquid tags inside HTML comments.** Liquid executes them. A comment
-  mentioning `{% seo %}` caused the whole SEO block to render twice.
+- **Never put Liquid tags inside HTML comments.** Liquid executes them. Worse,
+  the emitted output can contain `-->`, which *closes the comment early* and
+  spills the remaining comment text onto the visible page. This has now happened
+  twice, once with the bare seo tag and once with `title=false`; each time it also
+  duplicated canonical, og, description and JSON-LD. Comments in `head.html` must
+  describe liquid, never contain it. Verify with a build: every page should have
+  exactly one `<title>`, one canonical and one SEO block, and no comment text in
+  the visible body.
 - Per-post `description:` front matter is the supported way to control SEO and
   share copy. Target **120–160 characters** (Google truncates past ~160).
 - `jekyll-feed` uses `post.description` as the RSS `<summary>`, so descriptions
@@ -146,6 +195,11 @@ redirects; a true 301 would need a Cloudflare rule. This is fine, not ideal.
 
 - `robots.txt` is a Jekyll page (has front matter) so it can use
   `{{ site.url }}`; it allows everything and points at the sitemap.
+- `sitemap.xml` currently lists **15 URLs**: 5 posts, 5 tag landing pages, `/`,
+  `/writing/`, `/tags/`, `/resume/`, and the resume PDF. Redirect stubs are
+  excluded automatically. `llms.txt` is not a page, so it is absent by design.
+- The resume PDF's `lastmod` is the *build* time, not the file's modification
+  time, so it looks refreshed on every deploy. Harmless but noisy.
 - `/sitemap.xml` and `/robots.txt` both return 200 with correct content types,
   including to `curl`, `python-requests`, generic crawler UAs and Googlebot.
   Cloudflare is **not** challenging non-browser fetches. If an external audit
@@ -171,8 +225,11 @@ redirects; a true 301 would need a Cloudflare rule. This is fine, not ideal.
 A closed vocabulary. Keep it to a handful of reusable buckets; one tag per idea,
 never near-duplicates (`ai` + `llm`, `data` + `data-engineering`).
 
-Current set: `ai`, `data-platforms`, `engineering-leadership`, `hiring`,
-`finops`.
+Current set (5): `ai` (2 posts), `data-platforms` (2),
+`engineering-leadership` (3), `finops` (1), `hiring` (1).
+Display names: the hub capitalises the slug, then a `case` switch fixes
+initialisms (`ai` to **AI**, `finops` to **FinOps**). Tag page `title:` front
+matter is the other place a display name lives, so change both when renaming.
 
 - The tag string **is** the URL fragment: `/tags/#<slugified tag>`. Renaming a
   tag orphans any shared links to the old fragment (fragments cannot redirect).
@@ -269,8 +326,13 @@ Use Jekyll's `post_url` tag, never a hardcoded path:
 
 - `404.html` is `.html`, so **Jekyll never runs Markdown on it**. An earlier
   `[Head back home](/)` shipped as literal text. Use real `<a>` tags.
-- Content: `404` label, "Tofu not found (sort of 🐶)", one line of subtext, the
-  dog photo, a primary button home, and a muted "or browse all writing →" link.
+- Content, in order: `404` label, "Tofu not found (sort of 🐶)", the subtext
+  "The link may be broken, or the page may have moved. Tofu couldn't find it
+  either.", the dog photo (`assets/404.jpeg`, 1216×544, displayed at 520px), a
+  primary button home, and "or browse all writing →" (only "browse all writing"
+  is the link; "or" stays muted).
+- The photo's `width`/`height` attributes must match the file's real aspect or the
+  page shifts when the image lands.
 - Decorative emoji go in `aria-hidden="true"` spans so screen readers don't read
   them mid-heading.
 
@@ -280,7 +342,12 @@ Use Jekyll's `post_url` tag, never a hardcoded path:
   (used by both the fixed `.sidebar` and `.content`'s `margin-left`; they were
   two independent `260px` literals before) and `--rail-width` for the TOC.
 - Sidebar type: `.sidebar-title` (`Zoubin Irani`) is `1.8rem`, the tagline is
-  `1.15rem`, mobile header `1.2rem` / `0.95rem`. At 240px the sidebar has 192px
+  `1.15rem`, mobile header `1.2rem` / `0.95rem`.
+- Sidebar palette (dark grey, not black): background `#1c1c1c`, name `#fff`,
+  base text `#dbdbdb`, tagline `#cdcdcd`, nav links `#c4c4c4`, social icon
+  `#b5b5b5`. Hover and active states are `#fff`. Lightening the background costs
+  contrast on the muted greys, so re-check with the ratios in section 12 rather
+  than eyeballing: at `#1c1c1c` the dimmest (social) is 8.3:1. At 240px the sidebar has 192px
   of inner width and the name measures ~154px, so there is roughly one more
   notch of headroom before it wraps.
 - Touch targets: **at least 44×44px**, with ~16–20px between adjacent controls.
@@ -301,6 +368,12 @@ Use Jekyll's `post_url` tag, never a hardcoded path:
 
 - Always `make clean && make build` and confirm the pages you touched exist in
   `_site` before reporting success.
+- **A running `make serve` owns `_site`.** It watches files and rebuilds
+  continuously, and a serve build rewrites canonicals to `http://localhost:4000`,
+  so verification builds get clobbered mid-flight and greps can see files appear
+  and vanish between commands. Either stop the dev server before verifying, or
+  read results in the same command that builds. This has already caused two false
+  negatives and one false "canonical is wrong" scare.
 - For anything interactive or responsive, drive a real browser. Headless Chrome
   over the DevTools protocol works well here:
   `google-chrome --headless=new --remote-debugging-port=9222`, then evaluate
@@ -322,6 +395,9 @@ Use Jekyll's `post_url` tag, never a hardcoded path:
 - Preview screenshots and scratch artefacts (`tmp-preview-*.png`) are never
   committed; delete them after review.
 - `_source/` is gitignored (unpublished image originals).
+- **`llms.txt` is a build artefact that lives in git.** Run `make build` and
+  commit the regenerated file whenever posts or tag pages change, otherwise the
+  committed copy describes an older site.
 - Commits go through the site owner — never commit or push without being asked.
 - After deploying, **purge the Cloudflare cache** when CSS or images changed:
   assets carry `cache-control: max-age=14400` (4 hours) while HTML is 600s, so a
@@ -332,7 +408,14 @@ Use Jekyll's `post_url` tag, never a hardcoded path:
 
 Done already, for reference: tag landing pages at `/tags/<tag>/`, `author` and
 `social.links` for JSON-LD, `max-image-preview:large`, per-post
-`last_modified_at`, UTC `date:` values, and internal cross-links between posts.
+`last_modified_at`, UTC `date:` values, internal cross-links between posts,
+`llms.txt`, generation-wide `Name | Content` titles, and the RSS link in the
+footer.
+
+Known accepted trade-off: **`/resume/` is thin again** (about 30 visible words,
+one line plus the download button). It is an HTML page, in the sitemap, with no
+`noindex`, so it is eligible, but likely to be judged thin. The PDF is indexed
+separately. Revisit only if the page itself needs to rank.
 
 Still open:
 

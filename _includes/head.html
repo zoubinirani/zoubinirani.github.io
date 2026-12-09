@@ -1,13 +1,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- <title> and descriptions are owned by jekyll-seo-tag, invoked below. It uses
-     page.description, falls back to site.description, and emits the plain meta,
-     og, twitter and JSON-LD copies. A hand-written description tag lived here
-     before and duplicated all of that (and, being first in source order, the
-     excerpt-derived copy was the one crawlers read). Do not re-add one, and do
-     not write liquid tags inside this comment: they still execute. -->
+<!-- Titles and descriptions: see RULES.md section 5.
+     The title is written below in "Name | Content" order because the SEO plugin
+     hardcodes "Page | Site". Its own title tag is suppressed via the tag
+     argument, not by markup here. Descriptions come from the plugin, which reads
+     page.description and falls back to site.description.
+     Do not add a hand-written description tag, and do not write liquid tags
+     inside this comment: they execute, and their output can close the comment. -->
+<title>{{ site.title }} | {{ page.title | default: site.description }}</title>
 <meta name="robots" content="max-image-preview:large">
 <link rel="preload" href="/assets/fonts/roboto-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 {% feed_meta %}
-{% seo %}
+{% seo title=false %}

@@ -1,0 +1,38 @@
+# Zoubin Irani
+
+> Staff Software Engineer in Toronto working on data platforms and distributed
+> systems. Writes about data engineering, cloud cost control, AI in engineering
+> practice, and technical leadership.
+
+Personal site: https://www.zoubinirani.com/
+Tagline: systems, engineering, data.
+
+## Writing
+
+- [Cloud data platforms are expensive](https://www.zoubinirani.com/writing/2026/12/08/cloud-data-platforms-are-expensive/): Platform-agnostic ways to rein in Snowflake, Databricks, BigQuery, and data platform spend from right-sizing compute and job cadence to automated tagging and storage hygiene.
+- [Death by process](https://www.zoubinirani.com/writing/2026/08/16/death-by-process/): Why kneejerk post-mortem processes slow teams down without preventing incidents, when automation changes the math, and how to build bottom-up process.
+- [AI helps you do more with less, but not more with more](https://www.zoubinirani.com/writing/2026/08/06/ai-helps-you-do-more-with-less/): AI accelerates engineers inside their core domain, but using it to expand into unfamiliar territory quietly erodes situational awareness.
+- [Data software engineering hiring is difficult](https://www.zoubinirani.com/writing/2026/07/26/data-space-hiring-difficult/): Why hiring strong data software engineers is uniquely hard and what makes evaluating data platform talent tricky.
+- [Creating this blog cost $0.10](https://www.zoubinirani.com/writing/2026/07/26/creating-this-blog-cost-0-10/): How I built and shipped this Jekyll blog using LLMs for ten cents and why the cost floor for practical AI workflows has dropped faster than most expect.
+
+## Key pages
+
+- [Home / about](https://www.zoubinirani.com/): bio, background, and recent writing
+- [All writing](https://www.zoubinirani.com/writing/): every post in one list
+- [Resume](https://www.zoubinirani.com/resume/): PDF, plus a download link
+- [Resume PDF](https://www.zoubinirani.com/assets/ZoubinIrani_Resume.pdf): direct file
+
+## Topics
+
+- [AI](https://www.zoubinirani.com/tags/ai/)
+- [Data platforms](https://www.zoubinirani.com/tags/data-platforms/)
+- [Engineering leadership](https://www.zoubinirani.com/tags/engineering-leadership/)
+- [FinOps](https://www.zoubinirani.com/tags/finops/)
+- [Hiring](https://www.zoubinirani.com/tags/hiring/)
+
+## Feeds and contact
+
+- [Atom feed](https://www.zoubinirani.com/feed.xml)
+- [Email](mailto:zoubinirani@gmail.com)
+- [LinkedIn](https://www.linkedin.com/in/zoubinirani/)
+- [GitHub](https://github.com/zoubinirani)

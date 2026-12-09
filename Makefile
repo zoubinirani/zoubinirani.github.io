@@ -1,4 +1,4 @@
-.PHONY: setup serve build clean update
+.PHONY: setup serve build clean update llms
 
 .DEFAULT_GOAL := serve
 
@@ -13,6 +13,13 @@ serve:
 
 build:
 	bundle exec ruby -S jekyll build
+	@$(MAKE) --no-print-directory llms
+
+# llms.txt is generated from _site so it cannot drift from the published pages.
+# It lives in the repo and must be committed; GitHub Pages builds with Jekyll
+# alone, so nothing regenerates it server-side.
+llms:
+	python3 scripts/build-llms.py
 
 clean:
 	bundle exec ruby -S jekyll clean
