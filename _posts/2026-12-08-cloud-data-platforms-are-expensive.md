@@ -2,7 +2,8 @@
 layout: post
 title: "Cloud data platforms are expensive"
 date: 2026-12-08 15:30:00 -0500
-tags: [data-engineering, data-platform, finops]
+description: "Platform-agnostic ways to rein in Snowflake, Databricks, BigQuery, and data platform spend from right-sizing compute and job cadence to automated tagging and storage hygiene."
+tags: [data-platforms, finops]
 ---
 
 Most modern cloud data platforms don't charge per user. They charge by compute. With AI and ML pushing data to the center of everything, more teams are building pipelines, training models, and querying larger datasets. That pricing model makes it easy to get started, and just as easy for your bill to spike overnight from a few misconfigured jobs.
@@ -33,7 +34,7 @@ I'm a big fan of SLA-driven development. Before spending days tuning a pipeline,
 If costs are high and time is tight, ask if stakeholders can live with slightly stale data. If they can, dialing back the schedule (especially on non-incremental jobs) or turning it off altogether is an easy win. If not, *then* it's worth investing the time to optimize.
 
 ### Tune clusters and warehouses
-Engineers without a data platform background often pick compute tiers far bigger than they need. Default to a smaller tier, and only bump it up when metrics show it's insufficient (disk spill, OOMs, high latency).
+Engineers without a data platform background (part of why [hiring in this space is so tricky]({% post_url 2026-07-26-data-space-hiring-difficult %})) often pick compute tiers far bigger than they need. Default to a smaller tier, and only bump it up when metrics show it's insufficient (disk spill, OOMs, high latency).
 
 Many engineers also mix up horizontal scaling (concurrency) with vertical scaling (CPU, memory, and disk for a single job). Queueing is usually a horizontal scaling problem, not a vertical one. You see this constantly with dashboards: a single dashboard loads dozens of panels at once and overwhelms a warehouse with concurrency. Teams respond by sizing the warehouse up, which doesn't fix the queueing and just multiplies the bill. A Formula 1 car can do over 210 mph on a track, but it's still stuck crawling in single-lane rush-hour traffic. You need more lanes, not a faster car.
 
@@ -59,7 +60,7 @@ The same applies to architecture. Keep data and compute in the same region whene
 ### Tagging is a must
 If you can't classify your costs, you can't manage them. Set up *automated* tagging for basic metadata like team, service, and environment (prod vs. dev).
 
-Manual tagging doesn't work. Tags get missed, you end up running "tag days" to clean up untagged resources and chase teams down, and stuff still slips through. Bake tagging into Terraform/IaC, CI/CD pipelines, or job templates so nobody has to think about it.
+Manual tagging doesn't work. It's a classic example of [process slowing teams down without solving the root problem]({% post_url 2026-08-16-death-by-process %}). Tags get missed, you end up running "tag days" to clean up untagged resources and chase teams down, and stuff still slips through. Bake tagging into Terraform/IaC, CI/CD pipelines, or job templates so nobody has to think about it.
 
 ### Build observability (and accountability) ahead of time
 Set up monitors, alerts, and dashboards *before* you hit a cost overrun so you can catch trends, spikes, and expensive one-offs early.
@@ -81,7 +82,7 @@ Compute gets most of the attention, but storage adds up. Unvacuumed Delta or Ice
 Most of this can be automated, whether through Predictive Optimization in Databricks or recurring maintenance jobs in your orchestrator. Put lifecycle policies and retention defaults on autopilot, and run scheduled checks to flag unused tables and dormant pipelines so teams can clean up their stale assets.
 
 ### Use AI to investigate and optimize your jobs
-It's still early, but AI is already handy for investigating top spenders. Snowflake Cortex Code, Databricks Genie Code, or your LLM agent of choice can review query plans, check metadata tables, inspect raw data, and look at join patterns much faster than doing it by hand. They're especially good at catching skewed joins or unnecessary full scans. Don't blindly apply every suggestion, of course, but it's a fast way to spot inefficiencies you might have missed.
+It's still early, but AI is already handy for investigating top spenders. Snowflake Cortex Code, Databricks Genie Code, or your LLM agent of choice can review query plans, check metadata tables, inspect raw data, and look at join patterns much faster than doing it by hand. They're especially good at catching skewed joins or unnecessary full scans. Don't blindly apply every suggestion, of course ([AI works best when you still have situational awareness in the domain]({% post_url 2026-08-06-ai-helps-you-do-more-with-less %})), but it's a fast way to spot inefficiencies you might have missed.
 
 ### Spot capacity and committed-use discounts
 Once your baseline is clean, look at how you pay for compute. Running fault-tolerant batch workloads on spot or preemptible instances is one of the easiest discounts available.

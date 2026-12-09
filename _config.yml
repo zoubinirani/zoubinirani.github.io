@@ -1,7 +1,7 @@
 title: Zoubin Irani
 email: zoubinirani@gmail.com
 description: >-
-  Systems, engineering, and data
+  Systems, engineering, data
 baseurl: ""
 url: "https://www.zoubinirani.com"
 # Pin the build timezone so local builds and GitHub Pages (UTC by default)
@@ -16,6 +16,25 @@ plugins:
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-sitemap
+  - jekyll-redirect-from
+
+# Social-share image. jekyll-seo-tag reads page.image (not site.image), so this
+# is applied through front-matter defaults rather than a site-wide key.
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/photo.jpeg
+
+# Jekyll's defaults are restated so adding RULES.md below doesn't start
+# publishing Gemfile / node_modules / vendor to the live site.
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - gemfiles
+  - node_modules
+  - vendor
+  - RULES.md
 
 # Markdown & syntax highlighting
 markdown: kramdown

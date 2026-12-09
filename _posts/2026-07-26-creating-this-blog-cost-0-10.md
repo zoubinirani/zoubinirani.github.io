@@ -2,7 +2,8 @@
 layout: post
 title: "Creating this blog cost $0.10"
 date: 2026-07-26 18:00:00 -0400
-tags: [ai, blogging, finops]
+description: "How I built and shipped this Jekyll blog using LLMs for ten cents and why the cost floor for practical AI workflows has dropped faster than most expect."
+tags: [ai]
 ---
 
 LLMs are not just *good*, they are surprisingly *cheap* and *easy to use*.
@@ -33,3 +34,5 @@ Are they beating the state-of-the-art models on benchmarks? No. But for personal
 
 ## Conclusion
 Cheap LLMs are great. They are democratizing AI by making it accessible at a cost that most can stomach. For better or for worse, the days of software engineering without AI are over.
+
+Cheap speed has its limits, though. I wrote a follow-up on [where AI starts hurting more than it helps]({% post_url 2026-08-06-ai-helps-you-do-more-with-less %}) once you use it to push into territory you don't fully understand.

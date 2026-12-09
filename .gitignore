@@ -4,3 +4,7 @@ _site
 .jekyll-metadata
 vendor
 .vscode/*
+_source
+
+# scratch screenshots / previews from visual checks
+tmp-*.png

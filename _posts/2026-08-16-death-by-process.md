@@ -2,7 +2,9 @@
 layout: post
 title: "Death by process"
 date: 2026-08-16 20:00:00 -0400
-tags: [management]
+description: "Why kneejerk post-mortem processes slow teams down without preventing incidents, when automation changes the math, and how to build bottom-up process."
+redirect_from: /writing/2026/08/17/death-by-process/
+tags: [engineering-leadership]
 ---
 An incident occurs on your team. During the post-mortem, the root cause is corrected, and one of the key takeaways is to add an additional process to prevent it from happening again. The team implements this. A few months later, management notices that work has slowed down, yet the rate of incidents has stayed about the same. What is going on?
 
@@ -18,7 +20,7 @@ Process is frequently used to paper over harder, more fundamental problems. For 
 The actual solution is investing the time in training, mentorship, and proper ramp-up. Because that requires significantly more effort and investment, an ineffective process is slapped on instead.
 
 ## Automation as the exception
-One major exception is automated process. If a process can be executed by a machine, the overhead cost of maintaining it drops significantly, usually making the tradeoff worthwhile. For instance, using a specialized LLM to review code is a much more favorable cost tradeoff than mandating a second human reviewer.
+One major exception is automated process. If a process can be executed by a machine, the overhead cost of maintaining it drops significantly, usually making the tradeoff worthwhile. For instance, using a specialized LLM to review code is a much more favorable cost tradeoff than mandating a second human reviewer, just like baking in [automated resource tagging into CI/CD beats running manual tag days]({% post_url 2026-12-08-cloud-data-platforms-are-expensive %}).
 
 ## Doing process right
 I'm a big fan of Yishan Wong's (former CEO of Reddit) [writing on process](http://algeri-wong.com/yishan/engineering-management-process.html). A few insights that resonated with me:

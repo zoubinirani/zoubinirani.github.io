@@ -2,7 +2,9 @@
 layout: post
 title: "Data software engineering hiring is difficult"
 date: 2026-07-26 23:30:00 -0400
-tags: [data-engineering, data-platform, hiring]
+description: "Why hiring strong data software engineers is uniquely hard and what makes evaluating data platform talent tricky."
+redirect_from: /writing/2026/07/27/data-space-hiring-difficult/
+tags: [data-platforms, engineering-leadership, hiring]
 ---
 
 It is *hard* to find and hire good candidates in the data software engineering space.
@@ -23,6 +25,8 @@ More specific titles offer better clues. A candidate with 'Data Platform' in the
 The data stack is vast. Sometimes you need a candidate who *uses* tools like Kafka and Flink, and other times you need a candidate who can help *build* tools like that. To some, that might not sound so different, but it requires a *mostly* different skill set.
 
 The complexity and challenges also vary significantly depending on the stack they are on. For example, a Data Platform Engineer could be responsible for provisioning Spark and Flink on Kubernetes, with Iceberg on S3, and Airflow as the orchestrator. Or, they could be responsible for managing how the company interacts with Databricks. The former requires much deeper software engineering knowledge compared to the latter.
+
+You see the cost of missing those fundamentals quickly in production, especially when teams are trying to [manage and optimize cloud data platforms]({% post_url 2026-12-08-cloud-data-platforms-are-expensive %}).
 
 ## Experience is difficult to evaluate at face value
 Interviews in this space can differ from traditional backend engineering interviews.

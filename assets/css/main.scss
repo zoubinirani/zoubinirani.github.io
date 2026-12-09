@@ -30,7 +30,10 @@ body {
 a {
   color: #1a73e8;
   text-decoration: underline;
-  text-underline-offset: 0.18em;
+  /* Roboto's y/g/p/q descend 0.21em and j 0.22em. 0.2em put the rule inside the
+     descender and skip-ink broke it; 0.25em sits just clear of them with a
+     modest gap. skip-ink stays at the browser default. */
+  text-underline-offset: 0.25em;
 }
 a:hover {
   text-decoration: underline;
@@ -44,8 +47,8 @@ a:hover {
 
 /* ========== Sidebar ========== */
 .sidebar {
-  width: 260px;
-  min-width: 260px;
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
   background: #111;
   color: #ccc;
   display: flex;
@@ -63,7 +66,7 @@ a:hover {
 }
 
 .sidebar-title {
-  font-size: 1.65rem;
+  font-size: 1.8rem;
   font-weight: 700;
   color: #fff;
   display: block;
@@ -76,7 +79,7 @@ a:hover {
 }
 
 .sidebar-tagline {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   color: #bbb;
   line-height: 1.5;
 }
@@ -129,7 +132,7 @@ a:hover {
 /* ========== Content Area ========== */
 .content {
   flex: 1;
-  margin-left: 260px;
+  margin-left: var(--sidebar-width);
   padding: 3rem 4rem;
   max-width: 900px;
   width: 100%;
@@ -268,9 +271,22 @@ hr {
 /* Desktop: a sticky rail beside the text, always visible.
    Mobile (<=1080px): the rail becomes a pinned one-line bar naming the
    current section; tapping it opens the full list as an overlay. */
+/* The rail scales with the viewport instead of being pinned at 190px, so
+   zoomed-in or large displays get a wider column to scan and less wrapping.
+   Defined once as a custom property because .post-nav has to match it. */
+/* Rail width lives on :root so .post-nav (a sibling of .post-layout) can match
+   it. The 240px floor is the important part: zooming in shrinks the CSS
+   viewport, and a purely vw-based width would shrink with it exactly when the
+   type is at its largest. The floor makes the rail a bigger share of the
+   column as the viewport narrows. */
+:root {
+  --sidebar-width: 240px;
+  --rail-width: clamp(240px, 20vw, 300px);
+}
+
 .post-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 190px;
+  grid-template-columns: minmax(0, 1fr) var(--rail-width);
   column-gap: 1.75rem;
   align-items: start;
 }
@@ -320,16 +336,16 @@ hr {
 
 .toc a {
   display: block;
-  padding: 0.22rem 0.3rem;
+  padding: 0.2rem 0.35rem;
   border-left: 2px solid transparent;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   line-height: 1.35;
   color: #444;
   text-decoration: none;
 }
 .toc-sublist a {
-  padding-left: 0.95rem;
-  font-size: 0.8rem;
+  padding-left: 1rem;
+  font-size: 0.825rem;
   color: #555;
 }
 .toc a:hover {
@@ -405,6 +421,10 @@ html {
     top: 0;
     z-index: 20;
     order: -1;
+    /* .post-layout's align-items: start makes column-flex children shrink to
+       fit, so the bar sized itself to the current section label and the panel
+       was as narrow as 94px. Stretch it across the column instead. */
+    align-self: stretch;
     max-height: none;
     overflow: visible;
     margin-bottom: 1.25rem;
@@ -666,7 +686,7 @@ html {
 /* Keep the prev/next row aligned with the article column, not the rail. */
 @media (min-width: 1201px) {
   .post-nav {
-    padding-right: calc(190px + 1.75rem);
+    padding-right: calc(var(--rail-width) + 1.75rem);
   }
 }
 
@@ -832,7 +852,10 @@ details[open] .tag-anchor::before {
 .not-found-alt a {
   color: #1a73e8;
   text-decoration: underline;
-  text-underline-offset: 0.18em;
+  /* Roboto's y/g/p/q descend 0.21em and j 0.22em. 0.2em put the rule inside the
+     descender and skip-ink broke it; 0.25em sits just clear of them with a
+     modest gap. skip-ink stays at the browser default. */
+  text-underline-offset: 0.25em;
 }
 .not-found-alt a:hover {
   color: #1557b0;
@@ -927,7 +950,7 @@ pre code {
     flex-direction: row;
     align-items: center;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.25rem 0.75rem;
     z-index: 100;
   }
 
@@ -937,13 +960,13 @@ pre code {
   }
 
   .sidebar-tagline {
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     line-height: 1.4;
     margin-top: 0.1rem;
   }
 
   .sidebar-title {
-    font-size: 1.1rem;
+    font-size: 1.2rem;
   }
 
   .sidebar-nav {
@@ -960,18 +983,31 @@ pre code {
   }
 
   .sidebar-social {
-    margin: 0;
+    margin: 0 0 0 0.5rem;
     padding: 0;
   }
 
+  .sidebar-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
   .sidebar-toggle {
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
     background: none;
     border: none;
     color: #fff;
     font-size: 1.5rem;
+    line-height: 1;
     cursor: pointer;
-    padding: 0.25rem 0.5rem;
+    padding: 0;
   }
 
   .content {

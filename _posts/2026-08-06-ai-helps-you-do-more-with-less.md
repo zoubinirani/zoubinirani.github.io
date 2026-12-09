@@ -2,9 +2,11 @@
 layout: post
 title: "AI helps you do more with less, but not more with more"
 date: 2026-08-06 22:30:00 -0400
-tags: [ai, management]
+description: "AI accelerates engineers inside their core domain, but using it to expand into unfamiliar territory quietly erodes situational awareness."
+redirect_from: /writing/2026/08/07/ai-helps-you-do-more-with-less/
+tags: [ai, engineering-leadership]
 ---
-AI has allowed many engineers, myself included, to execute faster and deliver more within our current domains than ever before. While this brings immense value to the profession, there is a hidden cost. When we use AI to branch into projects or tasks we don't fully understand, it is easy to lose our situational awareness.
+AI has allowed many engineers, myself included, to execute faster and deliver more within our current domains than ever before (like [using AI to investigate and optimize expensive data jobs]({% post_url 2026-12-08-cloud-data-platforms-are-expensive %})). While this brings immense value to the profession, there is a hidden cost. When we use AI to branch into projects or tasks we don't fully understand, it is easy to lose our situational awareness.
 
 ## Why "more with less" works
 Consider a hypothetical scenario: You are an engineer managing a backend service in Python. You know Python well, and you've spent enough time in the codebase to understand its architecture. With AI, you can ship features faster, squash bugs more efficiently, and accelerate your overall workflow. 
