@@ -2,29 +2,37 @@
 layout: default
 ---
 
-<article class="post">
-  <header class="post-header">
-    <h1 class="post-title">{{ page.title }}</h1>
-    <div class="post-meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}">
-        {{ page.date | date: "%B %-d, %Y" }}
-      </time>
-      {% include reading-time.html source=page.content %}
-    </div>
-    {% if page.tags %}
-    <div class="post-tags">
-      {% for tag in page.tags %}
-        {% assign tag_slug = tag | downcase | slugify %}
-        <a href="{{ '/tags/#' | append: tag_slug | relative_url }}" class="tag-badge">{{ tag | downcase }}</a>
-      {% endfor %}
-    </div>
-    {% endif %}
-  </header>
+<div class="post-layout">
+  <article class="post">
+    <header class="post-header">
+      <h1 class="post-title">{{ page.title }}</h1>
+      <div class="post-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">
+          {{ page.date | date: "%B %-d, %Y" }}
+        </time>
+        {% include reading-time.html source=page.content %}
+      </div>
+      {% if page.tags %}
+      <div class="post-tags">
+        {% for tag in page.tags %}
+          {% assign tag_slug = tag | downcase | slugify %}
+          <a href="{{ '/tags/#' | append: tag_slug | relative_url }}" class="tag-badge">{{ tag | downcase }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </header>
 
-  <div class="post-content">
-    {{ content }}
-  </div>
-</article>
+    <div class="post-content">
+      {{ content }}
+    </div>
+  </article>
+
+  <aside class="post-rail">
+    {% include toc.html %}
+  </aside>
+</div>
+
+{% include toc-script.html %}
 
 <nav class="post-nav">
   {% if page.previous.url %}

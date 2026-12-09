@@ -1,0 +1,104 @@
+<script>
+  // Article navigation: heading permalinks and current-section highlight.
+  document.addEventListener('DOMContentLoaded', function () {
+    var headings = Array.prototype.slice.call(
+      document.querySelectorAll('.post-content h2[id], .post-content h3[id]')
+    );
+    if (!headings.length) return;
+
+    // Permalinks on every headed section, whether or not a TOC was rendered.
+    headings.forEach(function (heading) {
+      var anchor = document.createElement('a');
+      anchor.className = 'heading-anchor';
+      anchor.href = '#' + heading.id;
+      anchor.textContent = '#';
+      anchor.setAttribute('aria-label', 'Permalink');
+      anchor.title = 'Link to this section';
+      heading.appendChild(anchor);
+    });
+
+    var toc = document.querySelector('.toc');
+    if (!toc) return;
+
+    var details = toc.querySelector('.toc-details');
+    var currentEl = toc.querySelector('.toc-current');
+
+    // Desktop shows the rail open; the pinned bar on smaller screens starts collapsed.
+    var wide = window.matchMedia('(min-width: 1201px)');
+    function syncMode() {
+      if (!details) return;
+      details.open = wide.matches;
+      var summary = details.querySelector('.toc-summary');
+      if (summary) summary.setAttribute('tabindex', wide.matches ? '-1' : '0');
+      measureOffset();
+    }
+    syncMode();
+    if (wide.addEventListener) wide.addEventListener('change', syncMode);
+    else if (wide.addListener) wide.addListener(syncMode);
+    var links = {};
+    Array.prototype.forEach.call(toc.querySelectorAll('a[href^="#"]'), function (link) {
+      links[link.getAttribute('href').slice(1)] = link;
+    });
+
+    // Read the jump offset from CSS instead of duplicating the value here. It
+    // changes with the breakpoint (24px rail, 72px pinned bar), so re-measure
+    // whenever the mode or the viewport changes.
+    var offset = 72;
+    function measureOffset() {
+      offset = parseFloat(window.getComputedStyle(headings[0]).scrollMarginTop) || 72;
+    }
+    measureOffset();
+
+    var current = null;
+    function setCurrent(id) {
+      if (current === id) return;
+      if (current && links[current]) links[current].removeAttribute('aria-current');
+      if (id && links[id]) links[id].setAttribute('aria-current', 'location');
+      if (currentEl) currentEl.textContent = id && links[id] ? links[id].textContent.trim() : '';
+      current = id;
+    }
+
+    // Deterministic: the current section is the last heading whose top has
+    // passed the bar. An IntersectionObserver band leaves gaps (and blanks the
+    // label) whenever no heading happens to sit inside it.
+    var ticking = false;
+    function updateCurrent() {
+      ticking = false;
+      var line = offset + 8;
+      var foundId = null;  // nothing highlighted while above the first section
+      for (var i = 0; i < headings.length; i++) {
+        if (headings[i].getBoundingClientRect().top - line <= 0) foundId = headings[i].id;
+        else break;
+      }
+      setCurrent(foundId);
+    }
+    function onScroll() {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(updateCurrent); }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', function () { measureOffset(); onScroll(); });
+    updateCurrent();
+
+    // Only the mobile bar collapses. On desktop the panel IS the rail, and the
+    // summary there is a non-interactive label, so collapsing it would hide the
+    // outline with no way to bring it back until a reload or a resize.
+    function closePanel() {
+      if (wide.matches) return;
+      if (details && details.open) details.open = false;
+    }
+
+    // Retract the panel once a section is chosen so it cannot cover the target.
+    toc.addEventListener('click', function (event) {
+      var link = event.target.closest ? event.target.closest('a[href^="#"]') : null;
+      if (link) closePanel();
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') closePanel();
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!toc.contains(event.target)) closePanel();
+    });
+  });
+</script>

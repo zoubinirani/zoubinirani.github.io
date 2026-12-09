@@ -1,0 +1,44 @@
+{%- comment -%}
+  In-article navigation. Built from the rendered post HTML because kramdown
+  already emits stable ids on every heading, so no anchor plugin is needed.
+  Splitting on <h2 id=" gives one chunk per section, and each section's body is
+  then split on <h3 id=" for its subsections, which yields the nesting for free.
+  Hidden for short posts: fewer than 3 h2 sections needs no navigation.
+{%- endcomment -%}
+{%- assign toc_sections = page.content | split: '<h2 id="' -%}
+{%- assign toc_h2_count = toc_sections.size | minus: 1 -%}
+{%- if toc_h2_count >= 3 -%}
+<nav class="toc" aria-label="On this page">
+  <details class="toc-details" open>
+    <summary class="toc-summary">
+      <span class="toc-summary-label">On this page</span>
+      <span class="toc-current" aria-hidden="true"></span>
+    </summary>
+    <div class="toc-panel">
+      <ol class="toc-list">
+        {%- for section in toc_sections offset: 1 %}
+        {%- assign section_id = section | split: '"' | first -%}
+        {%- assign section_head = section | split: '</h2>' | first -%}
+        {%- assign section_label = section_head | split: '>' | slice: 1, 100 | join: '>' | strip_html | strip -%}
+        {%- assign section_body = section | split: '</h2>' | last -%}
+        {%- assign subsections = section_body | split: '<h3 id="' -%}
+        <li>
+          <a href="#{{ section_id }}">{{ section_label }}</a>
+          {%- if subsections.size > 1 %}
+          <ul class="toc-sublist">
+            {%- for sub in subsections offset: 1 %}
+            {%- assign sub_id = sub | split: '"' | first -%}
+            {%- assign sub_head = sub | split: '</h3>' | first -%}
+            {%- assign sub_label = sub_head | split: '>' | slice: 1, 100 | join: '>' | strip_html | strip -%}
+            <li><a href="#{{ sub_id }}">{{ sub_label }}</a></li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+        </li>
+        {%- endfor %}
+      </ol>
+      <a class="toc-top" href="#page-top">&uarr; Go to top</a>
+    </div>
+  </details>
+</nav>
+{%- endif -%}
