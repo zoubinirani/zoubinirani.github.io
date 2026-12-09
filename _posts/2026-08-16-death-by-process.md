@@ -6,6 +6,7 @@ description: "Why kneejerk post-mortem processes slow teams down without prevent
 redirect_from: /writing/2026/08/17/death-by-process/
 tags: [engineering-leadership]
 ---
+
 An incident occurs on your team. During the post-mortem, the root cause is corrected, and one of the key takeaways is to add an additional process to prevent it from happening again. The team implements this. A few months later, management notices that work has slowed down, yet the rate of incidents has stayed about the same. What is going on?
 
 ## Process is a double-edged sword

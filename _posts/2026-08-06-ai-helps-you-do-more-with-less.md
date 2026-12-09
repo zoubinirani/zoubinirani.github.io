@@ -6,6 +6,7 @@ description: "AI accelerates engineers inside their core domain, but using it to
 redirect_from: /writing/2026/08/07/ai-helps-you-do-more-with-less/
 tags: [ai, engineering-leadership]
 ---
+
 AI has allowed many engineers, myself included, to execute faster and deliver more within our current domains than ever before (like [using AI to investigate and optimize expensive data jobs]({% post_url 2026-12-08-cloud-data-platforms-are-expensive %})). While this brings immense value to the profession, there is a hidden cost. When we use AI to branch into projects or tasks we don't fully understand, it is easy to lose our situational awareness.
 
 ## Why "more with less" works
