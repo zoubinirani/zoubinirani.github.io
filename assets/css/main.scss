@@ -50,7 +50,7 @@ a:hover {
   width: var(--sidebar-width);
   min-width: var(--sidebar-width);
   background: #1c1c1c;
-  color: #ccc;
+  color: #dbdbdb;
   display: flex;
   flex-direction: column;
   padding: 2rem 1.5rem;
@@ -80,7 +80,7 @@ a:hover {
 
 .sidebar-tagline {
   font-size: 1.15rem;
-  color: #bbb;
+  color: #cdcdcd;
   line-height: 1.5;
 }
 
@@ -98,7 +98,7 @@ a:hover {
 .sidebar-nav a {
   display: block;
   padding: 0.5rem 0.75rem;
-  color: #aaa;
+  color: #c4c4c4;
   font-size: 1.05rem;
   font-weight: 400;
   border-radius: 6px;
@@ -120,7 +120,7 @@ a:hover {
 }
 
 .sidebar-social a {
-  color: #999;
+  color: #b5b5b5;
   display: inline-block;
   transition: color 0.15s;
   text-decoration: none;
