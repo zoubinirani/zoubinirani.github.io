@@ -1,7 +1,18 @@
 ---
 permalink: /404.html
 layout: page
-title: "404"
+title: "Page not found"
 ---
 
-Page not found. [Head back home]({{ '/' | relative_url }}).
+<div class="not-found">
+  <p class="not-found-code">404</p>
+  <h1 class="not-found-title">Tofu not found (sort of <span class="not-found-emoji" aria-hidden="true">🐶</span>)</h1>
+  <p class="not-found-text">The link may be broken, or the page may have moved. Tofu couldn’t find it either.</p>
+
+  <img class="not-found-photo" src="{{ '/assets/404.jpeg' | relative_url }}" alt="" width="1216" height="544" decoding="async">
+
+  <p class="not-found-actions">
+    <a class="btn" href="{{ '/' | relative_url }}">Back to the homepage</a>
+    <span class="not-found-alt">or <a href="{{ '/writing/' | relative_url }}">browse all writing</a></span>
+  </p>
+</div>

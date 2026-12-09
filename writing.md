@@ -4,6 +4,10 @@ title: Writing
 permalink: /writing/
 ---
 
+<p class="writing-subscribe">
+  <a href="{{ '/feed.xml' | relative_url }}">Subscribe via RSS</a>
+</p>
+
 <ul class="post-list">
   {% for post in site.posts %}
     <li class="post-list-item">

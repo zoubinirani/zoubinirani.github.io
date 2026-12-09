@@ -153,6 +153,20 @@ a:hover {
   margin-bottom: 0.4rem;
 }
 
+/* Small standfirst link on the Writing page. */
+.writing-subscribe {
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+}
+.writing-subscribe a {
+  color: #666;
+  text-decoration: none;
+}
+.writing-subscribe a:hover {
+  color: #1a73e8;
+  text-decoration: underline;
+}
+
 .site-footer .footer-contact {
   display: flex;
   flex-wrap: wrap;
@@ -754,7 +768,7 @@ details[open] .tag-anchor::before {
   margin-bottom: 1.5rem;
 }
 
-.resume-download .btn {
+.btn {
   display: inline-block;
   background: #1a73e8;
   color: #fff;
@@ -765,9 +779,63 @@ details[open] .tag-anchor::before {
   transition: background 0.15s;
   text-decoration: none;
 }
-.resume-download .btn:hover {
+.btn:hover {
   background: #1557b0;
   text-decoration: none;
+}
+.btn:visited {
+  color: #fff;
+}
+
+/* ========== 404 ========== */
+.not-found-photo {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  margin-bottom: 1.75rem;
+  border-radius: 8px;
+}
+
+.not-found-emoji {
+  font-size: 0.9em;
+  line-height: 1;
+}
+.not-found-code {
+  margin-bottom: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #999;
+}
+.not-found-title {
+  margin-bottom: 0.6rem;
+}
+.not-found-text {
+  color: #444;
+  margin-bottom: 1.75rem;
+}
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* "or" stays muted; the action itself carries the link affordance. */
+.not-found-alt {
+  font-size: 0.9rem;
+  color: #666;
+}
+.not-found-alt a {
+  color: #1a73e8;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.not-found-alt a:hover {
+  color: #1557b0;
 }
 
 .resume-embed {
