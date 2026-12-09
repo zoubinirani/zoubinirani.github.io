@@ -24,7 +24,7 @@ permalink: /writing/
       <div class="post-tags">
         {% for tag in post.tags %}
           {% assign tag_slug = tag | downcase | slugify %}
-          <a href="{{ '/tags/#' | append: tag_slug | relative_url }}" class="tag-badge">{{ tag | downcase }}</a>
+          <a href="{{ '/tags/' | append: tag_slug | append: '/' | relative_url }}" class="tag-badge">{{ tag | downcase }}</a>
         {% endfor %}
       </div>
       {% endif %}

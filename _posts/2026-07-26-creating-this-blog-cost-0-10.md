@@ -2,6 +2,7 @@
 layout: post
 title: "Creating this blog cost $0.10"
 date: 2026-07-26 22:00:00 UTC
+last_modified_at: 2026-12-09 17:57:05 UTC
 description: "How I built and shipped this Jekyll blog using LLMs for ten cents and why the cost floor for practical AI workflows has dropped faster than most expect."
 tags: [ai]
 ---

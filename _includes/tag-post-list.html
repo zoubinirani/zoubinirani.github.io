@@ -1,0 +1,24 @@
+{%- assign tagged_posts = site.tags[page.tag] -%}
+<p class="tag-page-intro">
+  {{ tagged_posts.size }} post{% if tagged_posts.size != 1 %}s{% endif %} tagged
+  <strong>{{ page.tag }}</strong>. <a href="{{ '/tags/' | relative_url }}">All tags</a>
+</p>
+<ul class="post-list">
+  {%- for post in tagged_posts %}
+  <li class="post-list-item">
+    <h2 class="post-list-title">
+      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    </h2>
+    <div class="post-meta">
+      <time datetime="{{ post.date | date_to_xmlschema }}">
+        {{ post.date | date: "%B %-d, %Y" }}
+      </time>
+      {% include reading-time.html source=post.content %}
+    </div>
+    <div class="post-excerpt">
+      {{ post.excerpt }}
+    </div>
+    <a href="{{ post.url | relative_url }}" class="read-more">Continue reading &rarr;</a>
+  </li>
+  {%- endfor %}
+</ul>

@@ -66,6 +66,11 @@ when port 35729 still has TIME_WAIT sockets from a previous run. Fall back to
   - Converting ET to UTC: subtract 4 hours in summer (EDT), 5 in winter (EST).
     A late-evening ET post can therefore carry the *next* day's UTC date while
     still publishing under the Toronto date; that is expected.
+- **`last_modified_at` is manual upkeep.** `jekyll-seo-tag` uses it for the
+  JSON-LD `dateModified` (falling back to `date`), so without it every edit looks
+  unpublished to crawlers. Update it (in UTC) whenever a post's content actually
+  changes. `jekyll-last-modified-at` would automate this but is not on the GitHub
+  Pages whitelist.
 - If a time ever appears in prose, write **ET** (Eastern Time), never EST or
   EDT. Right now the site prints dates only, with no clock times, so this does
   not arise.
@@ -99,11 +104,23 @@ redirects; a true 301 would need a Cloudflare rule. This is fine, not ideal.
 
 ## 5. SEO metadata
 
-- **`_includes/head.html` must not contain a `<meta name="description">`.**
-  `jekyll-seo-tag` (invoked as `{% seo %}`) owns descriptions and emits the plain
-  meta, `og:`, `twitter:` and JSON-LD copies. A hand-written tag duplicated all
-  of it, and because it appeared first, the excerpt-derived text was the one
-  crawlers actually read.
+- **`_includes/head.html` must not contain a `<meta name="description">` or a
+  `<title>`.** `jekyll-seo-tag` (invoked as `{% seo %}`) owns both, plus `og:`,
+  `twitter:`, robots and JSON-LD. Hand-written copies duplicated them, and
+  because they appeared first in source order they were the ones crawlers and
+  browsers used. That is how the homepage shipped the short `Zoubin Irani`
+  instead of `Zoubin Irani | Systems, engineering, data`.
+- Configure the tag through `_config.yml`, not extra markup:
+  - `author:` becomes the JSON-LD `Person` author. **Article structured data is
+    much weaker without it**; it was missing until late.
+  - `social.links:` becomes JSON-LD `sameAs` on the homepage.
+  - `image:` goes in front-matter defaults (see below).
+- `<meta name="robots" content="max-image-preview:large">` is set by hand in
+  `head.html` because seo-tag emits no robots meta; this allows full-size image
+  previews in results. Keep it to one per page.
+- **When grepping the built HTML for a tag, strip HTML comments first.** Searching
+  for `<title>` or `<meta name="description">` matches the wording inside the
+  explanatory comments in `head.html` and invents duplicates that are not there.
 - **Never put Liquid tags inside HTML comments.** Liquid executes them. A comment
   mentioning `{% seo %}` caused the whole SEO block to render twice.
 - Per-post `description:` front matter is the supported way to control SEO and
@@ -160,9 +177,18 @@ Current set: `ai`, `data-platforms`, `engineering-leadership`, `hiring`,
 - The tag string **is** the URL fragment: `/tags/#<slugified tag>`. Renaming a
   tag orphans any shared links to the old fragment (fragments cannot redirect).
   `data-platform` → `data-platforms` already did this once.
-- `/tags/` renders one collapsible group per tag from `site.tags`, and
-  `/writing/` and post headers render badge rows from the same front matter.
-- There is no lint for this. A typo silently creates a sixth tag group.
+- `/tags/` is an index of links; **each tag has its own page** at
+  `/tags/<slug>/` (for example `/tags/finops/`). Those pages exist as one thin
+  file per tag in `tags/*.html`, each three lines of front matter plus
+  `{% include tag-post-list.html %}`. The include filters `site.tags[page.tag]`.
+  - **Adding a new tag requires adding `tags/<slug>.html` too.** Otherwise the
+    hub links somewhere that does not exist. Jekyll has no dynamic routes and
+    GitHub Pages allows no generator plugin, so this is manual.
+  - `.tag-index li` keeps `id="<slug>"`, so old `/tags/#<slug>` fragment links
+    still land on the right row.
+  - Post badges and `/writing/` badges link to the tag pages, not to fragments.
+- There is no lint for this. A typo silently creates a sixth tag page that does
+  not exist.
 
 ## 8b. Cross-linking between posts
 
@@ -220,6 +246,12 @@ Use Jekyll's `post_url` tag, never a hardcoded path:
   item-height) silently does nothing. The bar works because `<= 1200px` switches
   `.post-layout` to `flex-direction: column`, so the containing block is the
   whole layout.
+- **In that column-flex mode the bar needs `align-self: stretch`.** `.post-layout`
+  carries `align-items: start`, which in a column flex container stops children
+  stretching across the cross axis. Without the override the bar sized itself to
+  its own label text, so it was 94px wide at the top of the page and widened as
+  the "current section" name changed while scrolling, and the dropdown panel
+  inherited that width.
 - Jump offsets: `scroll-margin-top: 1.5rem` (rail) and `4.5rem` (bar). The
   script reads the computed value rather than hardcoding it.
 - Current section is tracked by a rAF-throttled scroll calculation (last heading
@@ -244,6 +276,13 @@ Use Jekyll's `post_url` tag, never a hardcoded path:
 
 ## 12. Accessibility and typography
 
+- **Layout tokens live on `:root`** so they cannot drift: `--sidebar-width: 240px`
+  (used by both the fixed `.sidebar` and `.content`'s `margin-left`; they were
+  two independent `260px` literals before) and `--rail-width` for the TOC.
+- Sidebar type: `.sidebar-title` (`Zoubin Irani`) is `1.8rem`, the tagline is
+  `1.15rem`, mobile header `1.2rem` / `0.95rem`. At 240px the sidebar has 192px
+  of inner width and the name measures ~154px, so there is roughly one more
+  notch of headroom before it wraps.
 - Touch targets: **at least 44×44px**, with ~16–20px between adjacent controls.
   The mobile header hamburger and GitHub icon were 38×37 and 20×28 with an 8px
   gap; both are now 44×44 with a 20px gap.
@@ -291,13 +330,24 @@ Use Jekyll's `post_url` tag, never a hardcoded path:
 
 ## 15. Open items
 
-- Google Search Console: submit `sitemap.xml` and request indexing for the older
-  posts; three of five were reported as not appearing as standalone results.
-  Nothing in the repo can substitute for this.
+Done already, for reference: tag landing pages at `/tags/<tag>/`, `author` and
+`social.links` for JSON-LD, `max-image-preview:large`, per-post
+`last_modified_at`, UTC `date:` values, and internal cross-links between posts.
+
+Still open:
+
+- **Real 301s at Cloudflare** for `/about/` and the three old UTC-dated post URLs.
+  What ships today are jekyll-redirect-from soft redirects: HTTP **200** with a
+  meta refresh, canonical and `noindex`. GitHub Pages cannot emit an HTTP 301, so
+  this is a Cloudflare Single Redirect / Redirect Rules job.
+- **Search Console**: submit `sitemap.xml` and request indexing for the older
+  posts. The sitemap itself verifies clean (10 URLs, all 200, self-canonical, no
+  `noindex`), so this is purely an account action.
 - "Cloud data platforms are expensive" description is 174 characters (target
   ≤160 for SERP display).
 - `finops` was dropped from "Creating this blog cost $0.10" during a retag,
   leaving that post tagged only `ai`.
-- Optional: Cloudflare Bulk Redirects if hard 301s are wanted for the old post
-  URLs and `/about/`.
 - Optional: a proper 1200×630 OG card instead of the profile photo.
+- Optional: exclude `assets/ZoubinIrani_Resume.pdf` from the sitemap, whose
+  `lastmod` is the build time rather than the file's real modification date, so
+  it looks freshly updated on every deploy.

@@ -2,6 +2,7 @@
 layout: post
 title: "Death by process"
 date: 2026-08-17 00:00:00 UTC
+last_modified_at: 2026-12-09 17:57:05 UTC
 description: "Why kneejerk post-mortem processes slow teams down without preventing incidents, when automation changes the math, and how to build bottom-up process."
 redirect_from: /writing/2026/08/17/death-by-process/
 tags: [engineering-leadership]

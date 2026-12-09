@@ -12,22 +12,24 @@ permalink: /tags/
 {% assign sorted_tags = tag_list | strip | split: "
 " | sort %}
 
-<div class="tag-groups">
+<p class="tag-page-intro">
+  Every post, grouped by topic.
+</p>
+
+<ul class="tag-index">
 {% for tag in sorted_tags %}
   {% if tag == "" %}{% continue %}{% endif %}
   {% assign tag_bits = tag | split: "|" %}
   {% assign tag_name = tag_bits[1] %}
-  {% assign posts = site.tags[tag_name] %}
-  <details class="tag-group" id="{{ tag_name | slugify }}">
-    <summary class="tag-anchor">{{ tag_name | downcase }} ({{ posts.size }})</summary>
-    <ul class="tag-posts">
-      {% for post in posts %}
-        <li>
-          <span class="post-date">{{ post.date | date: "%b %-d, %Y" }}</span>
-          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-        </li>
-      {% endfor %}
-    </ul>
-  </details>
+  {% assign tag_posts = site.tags[tag_name] %}
+  {%- assign tag_label = tag_name | replace: '-', ' ' | capitalize -%}
+  {%- case tag_name -%}
+      {%- when 'ai' -%}{%- assign tag_label = 'AI' -%}
+      {%- when 'finops' -%}{%- assign tag_label = 'FinOps' -%}
+    {%- endcase -%}
+  <li id="{{ tag_name | slugify }}">
+    <a href="{{ '/tags/' | append: tag_name | append: '/' | relative_url }}">{{ tag_label }}</a>
+    <span class="tag-count">{{ tag_posts.size }}</span>
+  </li>
 {% endfor %}
-</div>
+</ul>

@@ -10,6 +10,15 @@ timezone: America/Toronto
 twitter_username:
 github_username: zoubinirani
 linkedin: https://www.linkedin.com/in/zoubinirani/
+# jekyll-seo-tag: the BlogPosting author in JSON-LD. Article structured data is
+# much weaker without it.
+author: Zoubin Irani
+# jekyll-seo-tag: fed into the JSON-LD `sameAs` for the homepage entity.
+social:
+  links:
+    - https://www.linkedin.com/in/zoubinirani/
+    - https://github.com/zoubinirani
+
 
 # Build settings
 plugins:

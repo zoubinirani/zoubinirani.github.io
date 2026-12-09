@@ -2,6 +2,7 @@
 layout: post
 title: "Data software engineering hiring is difficult"
 date: 2026-07-27 03:30:00 UTC
+last_modified_at: 2026-12-09 17:57:05 UTC
 description: "Why hiring strong data software engineers is uniquely hard and what makes evaluating data platform talent tricky."
 redirect_from: /writing/2026/07/27/data-space-hiring-difficult/
 tags: [data-platforms, engineering-leadership, hiring]

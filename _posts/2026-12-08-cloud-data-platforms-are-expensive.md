@@ -2,6 +2,7 @@
 layout: post
 title: "Cloud data platforms are expensive"
 date: 2026-12-08 20:30:00 UTC
+last_modified_at: 2026-12-09 17:57:05 UTC
 description: "Platform-agnostic ways to rein in Snowflake, Databricks, BigQuery, and data platform spend from right-sizing compute and job cadence to automated tagging and storage hygiene."
 tags: [data-platforms, finops]
 ---
